@@ -36,9 +36,15 @@ const meta = {
 ---
 
 <Base {...meta}>
-  <PageHeader eyebrow="Free · about a minute" title="What would a first job cost?" class="fb-pagehead">
+  <PageHeader
+    eyebrow="Free · about a minute"
+    title="What would a first job cost?"
+    class="fb-pagehead">
     <Fragment slot="intro">
-      <p>We read the whole place, then size one piece of it to the budget you have in mind.</p>
+      <p>
+        We read the whole place, then size one piece of it to the budget you
+        have in mind.
+      </p>
     </Fragment>
   </PageHeader>
 
@@ -67,26 +73,39 @@ const meta = {
         />
       </div>
       <p class="fb-mocknote" id="fbMockNote">
-        Recorded staging estimates for three real holdings. Blocks and prices are worked out in the page from the recorded pricing grid; nothing is sent.
+        Recorded staging estimates for three real holdings. Blocks and prices
+        are worked out in the page from the recorded pricing grid; nothing is
+        sent.
       </p>
     </div>
   </Section>
 
   <Section tone="agave" pad="tight" class="fb-stage">
-    {
-      !fixture && (
-        <Notice tone="warning" title="No recorded data loaded">
-          <p>Start the dev server with BALLPARK_MOCK_FIXTURE set to the fixture file.</p>
-        </Notice>
-      )
-    }
+    {!fixture && (
+      <Notice tone="warning" title="No recorded data loaded">
+        <p>
+          Start the dev server with BALLPARK_MOCK_FIXTURE set to the fixture
+          file.
+        </p>
+      </Notice>
+    )}
     <div class="fb-tool" hidden={!fixture}>
       <div class="fb-mapcard jw-surface jw-surface--card">
-        <div id="fbMap" role="application" aria-label="Map of the place, its brush and the first job"></div>
+        <div
+          id="fbMap"
+          role="application"
+          aria-label="Map of the place, its brush and the first job"></div>
         <div class="fb-legend" aria-hidden="true">
-          <span class="fb-legend__item"><span class="fb-key fb-key--brush"></span>Brush, thicker where darker</span>
-          <span class="fb-legend__item"><span class="fb-key fb-key--block"></span>First job</span>
-          <span class="fb-legend__item"><span class="fb-key fb-key--fence"></span>Your fence</span>
+          <span class="fb-legend__item">
+            <span class="fb-key fb-key--brush"></span>Brush, thicker where
+            darker
+          </span>
+          <span class="fb-legend__item">
+            <span class="fb-key fb-key--block"></span>First job
+          </span>
+          <span class="fb-legend__item">
+            <span class="fb-key fb-key--fence"></span>Your fence
+          </span>
         </div>
       </div>
 
@@ -94,22 +113,34 @@ const meta = {
         <ol class="jw-steps fb-steps" id="fbSteps" aria-label="Progress">
           <li>
             <button type="button" class="jw-steps__step is-done" disabled>
-              <span class="jw-steps__n">&#10003;</span><span class="jw-steps__label">Find your ranch</span>
+              <span class="jw-steps__n">&#10003;</span>
+              <span class="jw-steps__label">Find your ranch</span>
             </button>
           </li>
           <li>
-            <button type="button" class="jw-steps__step" data-step="whole" aria-current="step">
-              <span class="jw-steps__n">2</span><span class="jw-steps__label">Whole place</span>
+            <button
+              type="button"
+              class="jw-steps__step"
+              data-step="whole"
+              aria-current="step">
+              <span class="jw-steps__n">2</span>
+              <span class="jw-steps__label">Whole place</span>
             </button>
           </li>
           <li>
             <button type="button" class="jw-steps__step" data-step="job">
-              <span class="jw-steps__n">3</span><span class="jw-steps__label">First job</span>
+              <span class="jw-steps__n">3</span>
+              <span class="jw-steps__label">First job</span>
             </button>
           </li>
           <li>
-            <button type="button" class="jw-steps__step" data-step="next" disabled>
-              <span class="jw-steps__n">4</span><span class="jw-steps__label">Next step</span>
+            <button
+              type="button"
+              class="jw-steps__step"
+              data-step="next"
+              disabled>
+              <span class="jw-steps__n">4</span>
+              <span class="jw-steps__label">Next step</span>
             </button>
           </li>
         </ol>
@@ -127,9 +158,14 @@ const meta = {
             <dt>Time on the ranch</dt>
             <dd id="fbWholeDays"></dd>
           </dl>
-          <p class="fb-body">You don&rsquo;t have to do it all at once. Size a first job to the budget you have in mind.</p>
+          <p class="fb-body">
+            You don&rsquo;t have to do it all at once. Size a first job to the
+            budget you have in mind.
+          </p>
           <div class="jw-results__actions">
-            <Button variant="burnt" id="fbBtnSize">Size a first job</Button>
+            <Button variant="burnt" id="fbBtnSize">
+              Size a first job
+            </Button>
           </div>
         </div>
 
@@ -146,18 +182,50 @@ const meta = {
             value="budget"
           />
           <p class="fb-body" id="fbWayHint"></p>
-          <div class="jw-seg fb-starts" id="fbStarts" role="group" aria-label="Places to start" hidden>
+          <div
+            class="jw-seg fb-starts"
+            id="fbStarts"
+            role="group"
+            aria-label="Places to start"
+            hidden>
             <div class="jw-seg__track" id="fbStartsTrack"></div>
           </div>
 
-          <Slider label="Budget" id="fbBudget" min={2500} max={60000} step={500} value={5000} prefix="$" />
-          <Slider label="Size of the job" id="fbAcres" min={10} max={3000} step={5} value={100} unit="ac" />
+          <Slider
+            label="Budget"
+            id="fbBudget"
+            min={2500}
+            max={60000}
+            step={500}
+            value={5000}
+            prefix="$"
+          />
+          <Slider
+            label="Size of the job"
+            id="fbAcres"
+            min={10}
+            max={3000}
+            step={5}
+            value={100}
+            unit="ac"
+          />
 
           <div aria-live="polite" class="fb-answer">
             <p class="jw-eyebrow">This first job</p>
             <p class="t-display-m fb-figure" id="fbJobPrice"></p>
             <p class="fb-sub" id="fbJobSub"></p>
-            <RangeBar min={0} max={100} low={30} high={60} value={45} lowText="" highText="" lowLabel="Low" highLabel="High" id="fbJobRange" />
+            <RangeBar
+              min={0}
+              max={100}
+              low={30}
+              high={60}
+              value={45}
+              lowText=""
+              highText=""
+              lowLabel="Low"
+              highLabel="High"
+              id="fbJobRange"
+            />
             <dl class="jw-results__facts">
               <dt>Acres in this job</dt>
               <dd id="fbJobAcres"></dd>
@@ -170,11 +238,18 @@ const meta = {
               <dt>Share of the whole place</dt>
               <dd id="fbJobShare"></dd>
             </dl>
-            <p class="jw-results__note" id="fbJobNote">This is a planning range, not a bid. A firm quote takes a survey flight over this ground.</p>
+            <p class="jw-results__note" id="fbJobNote">
+              This is a planning range, not a bid. A firm quote takes a survey
+              flight over this ground.
+            </p>
           </div>
           <div class="jw-results__actions">
-            <Button variant="burnt" id="fbBtnNext">Keep this job</Button>
-            <Button variant="quiet" id="fbBtnBack">Back to the whole place</Button>
+            <Button variant="burnt" id="fbBtnNext">
+              Keep this job
+            </Button>
+            <Button variant="quiet" id="fbBtnBack">
+              Back to the whole place
+            </Button>
           </div>
         </div>
 
@@ -184,22 +259,48 @@ const meta = {
           <p class="t-heading-2 fb-figure" id="fbNextLine"></p>
           <div class="fb-choice">
             <h3 class="t-heading-3">Email me this job</h3>
-            <p class="fb-body">We send one link that opens this map and this range again. No account, no password.</p>
-            <label class="jw-field__label fb-label" for="fbEmail">Email</label>
-            <input class="jw-input" type="email" id="fbEmail" autocomplete="email" maxlength="254" />
-            <Button variant="burnt" id="fbBtnEmail" class="fb-wide">Send me the link</Button>
+            <p class="fb-body">
+              We send one link that opens this map and this range again. No
+              account, no password.
+            </p>
+            <label class="jw-field__label fb-label" for="fbEmail">
+              Email
+            </label>
+            <input
+              class="jw-input"
+              type="email"
+              id="fbEmail"
+              autocomplete="email"
+              maxlength="254"
+            />
+            <Button variant="burnt" id="fbBtnEmail" class="fb-wide">
+              Send me the link
+            </Button>
           </div>
           <div class="fb-choice">
             <h3 class="t-heading-3">Have us look at it</h3>
-            <p class="fb-body">We check this ground ourselves and call you with a firm quote for it.</p>
-            <Button variant="shell" id="fbBtnLook" class="fb-wide">Ask for a firm quote</Button>
+            <p class="fb-body">
+              We check this ground ourselves and call you with a firm quote for
+              it.
+            </p>
+            <Button variant="shell" id="fbBtnLook" class="fb-wide">
+              Ask for a firm quote
+            </Button>
           </div>
           <Notice tone="info" title="What an account adds">
-            <p>The order we would work the whole place, the ground to leave alone, and a price for each pasture. We set that up with you, not for you.</p>
+            <p>
+              The order we would work the whole place, the ground to leave
+              alone, and a price for each pasture. We set that up with you, not
+              for you.
+            </p>
           </Notice>
-          <p class="fb-sent" id="fbSent" role="status" hidden>Mock: nothing was sent.</p>
+          <p class="fb-sent" id="fbSent" role="status" hidden>
+            Mock: nothing was sent.
+          </p>
           <div class="jw-results__actions">
-            <Button variant="quiet" id="fbBtnResize">Change the size</Button>
+            <Button variant="quiet" id="fbBtnResize">
+              Change the size
+            </Button>
           </div>
         </div>
       </div>
@@ -207,7 +308,10 @@ const meta = {
   </Section>
 
   <script type="application/json" id="fbData" set:html={fixture || "null"} />
-  <script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" crossorigin="anonymous"></script>
+  <script
+    is:inline
+    src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"
+    crossorigin="anonymous"></script>
 </Base>
 
 <style is:global>
@@ -398,12 +502,20 @@ const meta = {
     border: 1px solid var(--shell-3);
   }
   .fb-pin.is-on {
-    box-shadow: 0 0 0 2px var(--selected), 0 0 0 3px var(--selected-hairline);
+    box-shadow:
+      0 0 0 2px var(--selected),
+      0 0 0 3px var(--selected-hairline);
   }
 </style>
 
 <script>
-  type Read = { label: string; whole_cover: number; cover: number[]; starts: number[]; start_cover: number[] };
+  type Read = {
+    label: string;
+    whole_cover: number;
+    cover: number[];
+    starts: number[];
+    start_cover: number[];
+  };
   type Place = {
     key: string;
     acres: number;
@@ -416,18 +528,38 @@ const meta = {
     adj: number[][];
     reads: Record<string, Read>;
   };
-  type Grid = { acres: number[]; cover: number[]; day_bands: string[]; low: number[][]; high: number[][]; mid: number[][]; plants: number[][]; day_band: number[][] };
+  type Grid = {
+    acres: number[];
+    cover: number[];
+    day_bands: string[];
+    low: number[][];
+    high: number[][];
+    mid: number[][];
+    plants: number[][];
+    day_band: number[][];
+  };
 
   const raw = document.getElementById("fbData")?.textContent || "null";
-  const data = JSON.parse(raw) as { cell_acres: number; places: Place[]; grid: Grid } | null;
+  const data = JSON.parse(raw) as {
+    cell_acres: number;
+    places: Place[];
+    grid: Grid;
+  } | null;
   const L = (window as any).L;
 
   if (data && L) {
     const $ = (id: string) => document.getElementById(id) as HTMLElement;
-    const css = (name: string) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-    const money = (n: number) => "$" + (Math.round(n / 100) * 100).toLocaleString("en-US");
-    const acresText = (a: number) => (a >= 100 ? Math.round(a / 5) * 5 : Math.round(a)).toLocaleString("en-US") + " ac";
-    const pct = (c: number) => (c * 100 < 10 ? (c * 100).toFixed(1) : Math.round(c * 100).toString()) + "%";
+    const css = (name: string) =>
+      getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    const money = (n: number) =>
+      "$" + (Math.round(n / 100) * 100).toLocaleString("en-US");
+    const acresText = (a: number) =>
+      (a >= 100 ? Math.round(a / 5) * 5 : Math.round(a)).toLocaleString(
+        "en-US",
+      ) + " ac";
+    const pct = (c: number) =>
+      (c * 100 < 10 ? (c * 100).toFixed(1) : Math.round(c * 100).toString()) +
+      "%";
     const G = data.grid;
     const ACRE = 4046.8564224;
     const ring = Math.sqrt(data.cell_acres * ACRE);
@@ -443,9 +575,19 @@ const meta = {
       const a = locate(G.acres, acres);
       const c = locate(G.cover, cover * 100);
       const at = (m: number[][]) =>
-        m[a.i][c.i] * (1 - a.t) * (1 - c.t) + m[a.i + 1][c.i] * a.t * (1 - c.t) + m[a.i][c.i + 1] * (1 - a.t) * c.t + m[a.i + 1][c.i + 1] * a.t * c.t;
-      const band = G.day_band[a.t > 0.5 ? a.i + 1 : a.i][c.t > 0.5 ? c.i + 1 : c.i];
-      return { low: at(G.low), mid: at(G.mid), high: at(G.high), plants: at(G.plants), days: G.day_bands[Math.round(band)] };
+        m[a.i][c.i] * (1 - a.t) * (1 - c.t) +
+        m[a.i + 1][c.i] * a.t * (1 - c.t) +
+        m[a.i][c.i + 1] * (1 - a.t) * c.t +
+        m[a.i + 1][c.i + 1] * a.t * c.t;
+      const band =
+        G.day_band[a.t > 0.5 ? a.i + 1 : a.i][c.t > 0.5 ? c.i + 1 : c.i];
+      return {
+        low: at(G.low),
+        mid: at(G.mid),
+        high: at(G.high),
+        plants: at(G.plants),
+        days: G.day_bands[Math.round(band)],
+      };
     };
 
     // ---- state ----
@@ -462,17 +604,25 @@ const meta = {
 
     // ---- map ----
     const map = L.map("fbMap", { preferCanvas: true }); // whole zoom steps: part steps leave hairlines between tiles
-    L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
-      maxZoom: 19,
-      attribution: "&copy; Esri",
-    }).addTo(map);
+    L.tileLayer(
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+      {
+        maxZoom: 19,
+        attribution: "&copy; Esri",
+      },
+    ).addTo(map);
     map.createPane("fbBrush").style.zIndex = "410";
     map.createPane("fbBlock").style.zIndex = "420";
     map.createPane("fbLines").style.zIndex = "430";
     const brushRenderer = L.canvas({ pane: "fbBrush" });
     const blockRenderer = L.canvas({ pane: "fbBlock" });
     const lineRenderer = L.svg({ pane: "fbLines" });
-    let brushLayer: any, fenceLayer: any, blockFill: any, blockCasing: any, blockLine: any, pins: any[] = [];
+    let brushLayer: any,
+      fenceLayer: any,
+      blockFill: any,
+      blockCasing: any,
+      blockLine: any,
+      pins: any[] = [];
 
     const drawPlace = () => {
       [brushLayer, fenceLayer].forEach((l) => l && map.removeLayer(l));
@@ -486,12 +636,21 @@ const meta = {
             renderer: brushRenderer,
             stroke: false,
             fillColor: css("--action"),
-            fillOpacity: Math.min(0.78, 0.04 + 0.74 * Math.min(1, cover[i] / top)),
+            fillOpacity: Math.min(
+              0.78,
+              0.04 + 0.74 * Math.min(1, cover[i] / top),
+            ),
             interactive: false,
           }),
         ),
       ).addTo(map);
-      fenceLayer = L.polyline(place.outline, { renderer: lineRenderer, color: css("--boundary"), weight: 2, dashArray: "6 5", interactive: false }).addTo(map);
+      fenceLayer = L.polyline(place.outline, {
+        renderer: lineRenderer,
+        color: css("--boundary"),
+        weight: 2,
+        dashArray: "6 5",
+        interactive: false,
+      }).addTo(map);
       map.fitBounds(fenceLayer.getBounds(), { padding: [16, 16] });
     };
 
@@ -514,14 +673,36 @@ const meta = {
     };
 
     const drawBlock = () => {
-      [blockFill, blockCasing, blockLine].forEach((l) => l && map.removeLayer(l));
+      [blockFill, blockCasing, blockLine].forEach(
+        (l) => l && map.removeLayer(l),
+      );
       const chosen = order.slice(0, k + 1);
       blockFill = L.layerGroup(
-        chosen.map((i) => L.polygon(place.cells[i], { renderer: blockRenderer, stroke: false, fillColor: css("--selected"), fillOpacity: 0.16, interactive: false })),
+        chosen.map((i) =>
+          L.polygon(place.cells[i], {
+            renderer: blockRenderer,
+            stroke: false,
+            fillColor: css("--selected"),
+            fillOpacity: 0.16,
+            interactive: false,
+          }),
+        ),
       ).addTo(map);
       const edges = blockEdges(chosen);
-      blockCasing = L.polyline(edges, { renderer: lineRenderer, color: css("--selected-hairline"), weight: 6, lineCap: "round", interactive: false }).addTo(map);
-      blockLine = L.polyline(edges, { renderer: lineRenderer, color: css("--selected"), weight: 3.5, lineCap: "round", interactive: false }).addTo(map);
+      blockCasing = L.polyline(edges, {
+        renderer: lineRenderer,
+        color: css("--selected-hairline"),
+        weight: 6,
+        lineCap: "round",
+        interactive: false,
+      }).addTo(map);
+      blockLine = L.polyline(edges, {
+        renderer: lineRenderer,
+        color: css("--selected"),
+        weight: 3.5,
+        lineCap: "round",
+        interactive: false,
+      }).addTo(map);
     };
 
     const drawPins = () => {
@@ -532,7 +713,12 @@ const meta = {
         const c = place.cells[cell];
         const lat = c.reduce((s, p) => s + p[0], 0) / c.length;
         const lng = c.reduce((s, p) => s + p[1], 0) / c.length;
-        const icon = L.divIcon({ className: "", html: `<span class="fb-pin${cell === seed ? " is-on" : ""}">${n + 1}</span>`, iconSize: [30, 30], iconAnchor: [15, 15] });
+        const icon = L.divIcon({
+          className: "",
+          html: `<span class="fb-pin${cell === seed ? " is-on" : ""}">${n + 1}</span>`,
+          iconSize: [30, 30],
+          iconAnchor: [15, 15],
+        });
         const m = L.marker([lat, lng], { icon, keyboard: false }).addTo(map);
         m.on("click", () => chooseSeed(cell));
         pins.push(m);
@@ -548,11 +734,15 @@ const meta = {
       for (let step = 0; step < n; step++) {
         let u = -1;
         let best = Infinity;
-        for (let i = 0; i < n; i++) if (!done[i] && d[i] < best) ((best = d[i]), (u = i));
+        for (let i = 0; i < n; i++)
+          if (!done[i] && d[i] < best) ((best = d[i]), (u = i));
         if (u < 0) break;
         done[u] = 1;
         for (const v of place.adj[u]) {
-          const w = Math.hypot(place.cen[u][0] - place.cen[v][0], place.cen[u][1] - place.cen[v][1]);
+          const w = Math.hypot(
+            place.cen[u][0] - place.cen[v][0],
+            place.cen[u][1] - place.cen[v][1],
+          );
           if (d[u] + w < d[v]) d[v] = d[u] + w;
         }
       }
@@ -612,25 +802,32 @@ const meta = {
       const p = price[k];
       const a = cumAc[k];
       $("fbJobPrice").textContent = `${money(p.low)} to ${money(p.high)}`;
-      $("fbJobSub").textContent = `About ${acresText(a)} at ${pct(cumCov[k])} brush cover.`;
+      $("fbJobSub").textContent =
+        `About ${acresText(a)} at ${pct(cumCov[k])} brush cover.`;
       const top = p.mid * 2; // the band sits mid-scale, so its width reads as the uncertainty (RangeBar README)
       const bar = $("fbJobRange");
       bar.style.setProperty("--jw-lo", ((p.low / top) * 100).toFixed(2) + "%");
       bar.style.setProperty("--jw-hi", ((p.high / top) * 100).toFixed(2) + "%");
       bar.style.setProperty("--jw-at", ((p.mid / top) * 100).toFixed(2) + "%");
-      (bar.querySelector("[data-jw-range-low]") as HTMLElement).textContent = money(p.low);
-      (bar.querySelector("[data-jw-range-high]") as HTMLElement).textContent = money(p.high);
-      bar.querySelector(".jw-range__track")?.setAttribute("aria-label", `${money(p.low)} to ${money(p.high)}`);
+      (bar.querySelector("[data-jw-range-low]") as HTMLElement).textContent =
+        money(p.low);
+      (bar.querySelector("[data-jw-range-high]") as HTMLElement).textContent =
+        money(p.high);
+      bar
+        .querySelector(".jw-range__track")
+        ?.setAttribute("aria-label", `${money(p.low)} to ${money(p.high)}`);
       $("fbJobAcres").textContent = acresText(a);
       $("fbJobCover").textContent = pct(cumCov[k]);
-      $("fbJobPlants").textContent = "about " + (Math.round(p.plants / 100) * 100).toLocaleString("en-US");
+      $("fbJobPlants").textContent =
+        "about " + (Math.round(p.plants / 100) * 100).toLocaleString("en-US");
       $("fbJobDays").textContent = p.days;
       $("fbJobShare").textContent = pct(a / place.acres);
       const small = a < G.acres[0];
       $("fbJobNote").textContent = small
         ? `Jobs under ${G.acres[0]} acres are priced as ${G.acres[0]} acres. This is a planning range, not a bid.`
         : "This is a planning range, not a bid. A firm quote takes a survey flight over this ground.";
-      $("fbNextLine").textContent = `${acresText(a)}, ${money(p.low)} to ${money(p.high)}`;
+      $("fbNextLine").textContent =
+        `${acresText(a)}, ${money(p.low)} to ${money(p.high)}`;
       drawBlock();
     };
 
@@ -639,7 +836,10 @@ const meta = {
       let i = 0;
       for (let j = 0; j < price.length; j++) if (price[j].mid <= b) i = j;
       k = i;
-      setSlider(acres, Math.max(Number(acres.min), Math.round(cumAc[k] / 5) * 5));
+      setSlider(
+        acres,
+        Math.max(Number(acres.min), Math.round(cumAc[k] / 5) * 5),
+      );
       showJob();
     };
     const fromAcres = () => {
@@ -647,14 +847,21 @@ const meta = {
       let i = cumAc.findIndex((v) => v >= a);
       if (i < 0) i = cumAc.length - 1;
       k = i;
-      setSlider(budget, Math.min(Number(budget.max), Math.max(Number(budget.min), Math.round(price[k].mid / 500) * 500)));
+      setSlider(
+        budget,
+        Math.min(
+          Number(budget.max),
+          Math.max(Number(budget.min), Math.round(price[k].mid / 500) * 500),
+        ),
+      );
       showJob();
     };
     budget.addEventListener("input", () => !syncing && fromBudget());
     acres.addEventListener("input", () => !syncing && fromAcres());
 
     const hints: Record<string, string> = {
-      budget: "We start in the thickest brush on the place and take in ground until the budget is spent.",
+      budget:
+        "We start in the thickest brush on the place and take in ground until the budget is spent.",
       show: "Three places we would look at first. Each is the thickest 100 acres in its part of the place.",
       spot: "Tap the map inside your fence. The job grows outward from that spot.",
     };
@@ -678,7 +885,12 @@ const meta = {
     const chooseSeed = (cell: number) => {
       seed = cell;
       grow();
-      acres.max = String(Math.max(Number(acres.min) + 5, Math.floor(cumAc[cumAc.length - 1] / 5) * 5));
+      acres.max = String(
+        Math.max(
+          Number(acres.min) + 5,
+          Math.floor(cumAc[cumAc.length - 1] / 5) * 5,
+        ),
+      );
       fromBudget();
       startButtons();
       drawPins();
@@ -699,110 +911,172 @@ const meta = {
       place.cells.forEach((c, i) => {
         const lat = c.reduce((s, p) => s + p[0], 0) / c.length;
         const lng = c.reduce((s, p) => s + p[1], 0) / c.length;
-        const dd = (lat - e.latlng.lat) ** 2 + ((lng - e.latlng.lng) * Math.cos((lat * Math.PI) / 180)) ** 2;
+        const dd =
+          (lat - e.latlng.lat) ** 2 +
+          ((lng - e.latlng.lng) * Math.cos((lat * Math.PI) / 180)) ** 2;
         if (dd < bd) ((bd = dd), (best = i));
       });
-      if (best >= 0 && L.polygon(place.cells[best]).getBounds().pad(0.6).contains(e.latlng)) chooseSeed(best);
+      if (
+        best >= 0 &&
+        L.polygon(place.cells[best]).getBounds().pad(0.6).contains(e.latlng)
+      )
+        chooseSeed(best);
     });
 
     // ---- steps ----
-    const stepEls: Record<string, HTMLElement> = { whole: $("fbStepWhole"), job: $("fbStepJob"), next: $("fbStepNext") };
+    const stepEls: Record<string, HTMLElement> = {
+      whole: $("fbStepWhole"),
+      job: $("fbStepJob"),
+      next: $("fbStepNext"),
+    };
     const goto = (name: string) => {
       const names = ["whole", "job", "next"];
       names.forEach((n) => (stepEls[n].hidden = n !== name));
-      document.querySelectorAll<HTMLButtonElement>("#fbSteps [data-step]").forEach((b) => {
-        const at = names.indexOf(b.dataset.step!);
-        const cur = names.indexOf(name);
-        b.classList.toggle("is-done", at < cur);
-        if (at === cur) b.setAttribute("aria-current", "step");
-        else b.removeAttribute("aria-current");
-        b.disabled = at > cur + (name === "whole" ? 1 : 0) || at === cur;
-        (b.querySelector(".jw-steps__n") as HTMLElement).innerHTML = at < cur ? "&#10003;" : String(at + 2);
-      });
+      document
+        .querySelectorAll<HTMLButtonElement>("#fbSteps [data-step]")
+        .forEach((b) => {
+          const at = names.indexOf(b.dataset.step!);
+          const cur = names.indexOf(name);
+          b.classList.toggle("is-done", at < cur);
+          if (at === cur) b.setAttribute("aria-current", "step");
+          else b.removeAttribute("aria-current");
+          b.disabled = at > cur + (name === "whole" ? 1 : 0) || at === cur;
+          (b.querySelector(".jw-steps__n") as HTMLElement).innerHTML =
+            at < cur ? "&#10003;" : String(at + 2);
+        });
       const showBlock = name !== "whole";
-      [blockFill, blockCasing, blockLine].forEach((l) => l && (showBlock ? l.addTo(map) : map.removeLayer(l)));
+      [blockFill, blockCasing, blockLine].forEach(
+        (l) => l && (showBlock ? l.addTo(map) : map.removeLayer(l)),
+      );
       if (name === "job") drawPins();
       else (pins.forEach((p) => map.removeLayer(p)), (pins = []));
       $("fbSent").hidden = true;
     };
-    document.querySelectorAll<HTMLButtonElement>("#fbSteps [data-step]").forEach((b) => b.addEventListener("click", () => goto(b.dataset.step!)));
+    document
+      .querySelectorAll<HTMLButtonElement>("#fbSteps [data-step]")
+      .forEach((b) => b.addEventListener("click", () => goto(b.dataset.step!)));
     $("fbBtnSize").addEventListener("click", () => goto("job"));
     $("fbBtnBack").addEventListener("click", () => goto("whole"));
     $("fbBtnNext").addEventListener("click", () => goto("next"));
     $("fbBtnResize").addEventListener("click", () => goto("job"));
-    ["fbBtnEmail", "fbBtnLook"].forEach((id) => $(id).addEventListener("click", () => ($("fbSent").hidden = false)));
-    document.querySelectorAll<HTMLInputElement>('input[name="fbWay"]').forEach((r) => r.addEventListener("change", () => r.checked && setWay(r.value)));
+    ["fbBtnEmail", "fbBtnLook"].forEach((id) =>
+      $(id).addEventListener("click", () => ($("fbSent").hidden = false)),
+    );
+    document
+      .querySelectorAll<HTMLInputElement>('input[name="fbWay"]')
+      .forEach((r) =>
+        r.addEventListener("change", () => r.checked && setWay(r.value)),
+      );
 
     // ---- whole place ----
     const showWhole = () => {
       const r = read();
       const q = place.quote;
       const own = readKey === "today";
-      const fromGrid = place.acres <= G.acres[G.acres.length - 1] ? lookup(place.acres, r.whole_cover) : null;
+      const fromGrid =
+        place.acres <= G.acres[G.acres.length - 1]
+          ? lookup(place.acres, r.whole_cover)
+          : null;
       const low = own ? q.low : fromGrid?.low;
       const high = own ? q.high : fromGrid?.high;
-      $("fbWholePrice").textContent = low && high ? `${money(low)} to ${money(high)}` : "No price in the mock";
+      $("fbWholePrice").textContent =
+        low && high
+          ? `${money(low)} to ${money(high)}`
+          : "No price in the mock";
       $("fbWholeSub").textContent = low
         ? "To treat every acre inside the fence."
         : "The recorded pricing grid stops at 5,000 acres, so this read has no whole-place price here.";
-      $("fbWholeAcres").textContent = place.acres.toLocaleString("en-US") + " ac";
+      $("fbWholeAcres").textContent =
+        place.acres.toLocaleString("en-US") + " ac";
       $("fbWholeCover").textContent = pct(r.whole_cover);
-      $("fbWholeDays").textContent = own ? q.days_band : (fromGrid?.days ?? "not priced");
+      $("fbWholeDays").textContent = own
+        ? q.days_band
+        : (fromGrid?.days ?? "not priced");
     };
 
     const load = () => {
       if (!place.reads[readKey]) readKey = "today";
-      document.querySelectorAll<HTMLInputElement>('input[name="fbRead"]').forEach((r) => {
-        r.disabled = !place.reads[r.value];
-        r.checked = r.value === readKey;
-      });
+      document
+        .querySelectorAll<HTMLInputElement>('input[name="fbRead"]')
+        .forEach((r) => {
+          r.disabled = !place.reads[r.value];
+          r.checked = r.value === readKey;
+        });
       drawPlace();
       showWhole();
       seed = read().starts[0];
       grow();
-      acres.max = String(Math.max(Number(acres.min) + 5, Math.floor(cumAc[cumAc.length - 1] / 5) * 5));
-      (document.querySelector('input[name="fbWay"][value="budget"]') as HTMLInputElement).checked = true;
+      acres.max = String(
+        Math.max(
+          Number(acres.min) + 5,
+          Math.floor(cumAc[cumAc.length - 1] / 5) * 5,
+        ),
+      );
+      (
+        document.querySelector(
+          'input[name="fbWay"][value="budget"]',
+        ) as HTMLInputElement
+      ).checked = true;
       way = "budget";
       $("fbWayHint").textContent = hints.budget;
       fromBudget();
       startButtons();
       goto("whole");
     };
-    document.querySelectorAll<HTMLInputElement>('input[name="fbPlace"]').forEach((r) =>
-      r.addEventListener("change", () => {
-        if (!r.checked) return;
-        place = data.places.find((p) => p.key === r.value) || data.places[0];
-        load();
-      }),
-    );
-    document.querySelectorAll<HTMLInputElement>('input[name="fbRead"]').forEach((r) =>
-      r.addEventListener("change", () => {
-        if (!r.checked) return;
-        readKey = r.value;
-        load();
-      }),
-    );
+    document
+      .querySelectorAll<HTMLInputElement>('input[name="fbPlace"]')
+      .forEach((r) =>
+        r.addEventListener("change", () => {
+          if (!r.checked) return;
+          place = data.places.find((p) => p.key === r.value) || data.places[0];
+          load();
+        }),
+      );
+    document
+      .querySelectorAll<HTMLInputElement>('input[name="fbRead"]')
+      .forEach((r) =>
+        r.addEventListener("change", () => {
+          if (!r.checked) return;
+          readKey = r.value;
+          load();
+        }),
+      );
     // Colors come from the tokens, so redraw when day and night switch.
     new MutationObserver(() => {
-      const at = Object.keys(stepEls).find((n) => !stepEls[n].hidden) || "whole";
+      const at =
+        Object.keys(stepEls).find((n) => !stepEls[n].hidden) || "whole";
       drawPlace();
       drawBlock();
       goto(at);
-    }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    }).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
 
     // Open the mock in a given state: ?place=a|b|c&read=today|height&step=whole|job|next&way=budget|show|spot&budget=15000
     const q = new URLSearchParams(location.search);
     const pick = (name: string, value: string | null) => {
-      const el = value && (document.querySelector(`input[name="${name}"][value="${value}"]`) as HTMLInputElement | null);
-      if (el && !el.disabled) ((el.checked = true), el.dispatchEvent(new Event("change", { bubbles: true })));
+      const el =
+        value &&
+        (document.querySelector(
+          `input[name="${name}"][value="${value}"]`,
+        ) as HTMLInputElement | null);
+      if (el && !el.disabled)
+        ((el.checked = true),
+          el.dispatchEvent(new Event("change", { bubbles: true })));
     };
     place = data.places.find((p) => p.key === q.get("place")) || data.places[0];
-    (document.querySelector(`input[name="fbPlace"][value="${place.key}"]`) as HTMLInputElement).checked = true;
+    (
+      document.querySelector(
+        `input[name="fbPlace"][value="${place.key}"]`,
+      ) as HTMLInputElement
+    ).checked = true;
     if (q.get("read") && place.reads[q.get("read")!]) readKey = q.get("read")!;
     load();
     if (q.get("step") === "job" || q.get("step") === "next") goto("job");
     pick("fbWay", q.get("way"));
-    if (q.get("budget")) (setSlider(budget, Number(q.get("budget"))), fromBudget());
+    if (q.get("budget"))
+      (setSlider(budget, Number(q.get("budget"))), fromBudget());
     if (q.get("step") === "next") goto("next");
   }
 </script>
