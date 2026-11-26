@@ -171,7 +171,10 @@ const meta = {
 
         <!-- 3. A first job -->
         <div class="fb-step" id="fbStepJob" hidden>
-          <p class="fb-body">Set a budget or a size. The two move together.</p>
+          <p class="fb-body">
+            We picked a candidate first job in your thickest brush. Set a budget
+            or a size and it grows or shrinks to fit.
+          </p>
 
           <Slider
             label="Budget"
@@ -195,13 +198,13 @@ const meta = {
           <div class="fb-cand">
             <p class="fb-body" id="fbCandHint" aria-live="polite"></p>
             <Button variant="shell" id="fbBtnCand" class="fb-wide">
-              See a candidate
+              See another candidate
             </Button>
           </div>
 
           <div aria-live="polite" class="fb-answer">
             <p class="jw-eyebrow" id="fbJobEyebrow">
-              A first job here
+              This candidate
             </p>
             <p class="t-display-m fb-figure" id="fbJobPrice"></p>
             <p class="fb-sub" id="fbJobSub"></p>
@@ -567,9 +570,8 @@ const meta = {
     // ---- state ----
     let place = data.places[0];
     let readKey = "today";
-    // which ground the job sits on: -1 the place's average cover (no block drawn), -2 a spot the rancher tapped,
-    // otherwise the nth candidate start of this read
-    let cand = -1;
+    // the job's ground: the nth candidate start of this read, or -2 for a spot the rancher tapped
+    let cand = 0;
     let seed = 0;
     let order: number[] = [];
     let cumAc: number[] = [];
@@ -746,21 +748,6 @@ const meta = {
       }
     };
 
-    // No candidate yet: price each size at the whole place's average cover, with no block on the map.
-    const average = () => {
-      const cover = read().whole_cover;
-      const cap = Math.min(0.6 * place.acres, 3000);
-      order = [];
-      cumAc = [];
-      cumCov = [];
-      price = [];
-      for (let ac = 10; ac <= Math.max(15, cap); ac += 5) {
-        cumAc.push(ac);
-        cumCov.push(cover);
-        price.push(lookup(ac, cover));
-      }
-    };
-
     // ---- controls ----
     const budget = $("fbBudget") as HTMLInputElement;
     const acres = $("fbAcres") as HTMLInputElement;
@@ -777,11 +764,9 @@ const meta = {
       const a = cumAc[k];
       $("fbJobPrice").textContent = `${money(p.low)} to ${money(p.high)}`;
       $("fbJobEyebrow").textContent =
-        cand === -1 ? "A first job here" : "This candidate";
+        cand === -2 ? "Your spot" : "This candidate";
       $("fbJobSub").textContent =
-        cand === -1
-          ? `About ${acresText(a)} at this place's average brush cover, ${pct(cumCov[k])}.`
-          : `About ${acresText(a)} at ${pct(cumCov[k])} brush cover.`;
+        `About ${acresText(a)} at ${pct(cumCov[k])} brush cover.`;
       const top = p.mid * 2; // the band sits mid-scale, so its width reads as the uncertainty (RangeBar README)
       const bar = $("fbJobRange");
       bar.style.setProperty("--jw-lo", ((p.low / top) * 100).toFixed(2) + "%");
@@ -851,27 +836,18 @@ const meta = {
       const r = read();
       const n = r.starts.length;
       $("fbCandHint").textContent =
-        cand === -1
-          ? "Priced at the average brush cover across your place. A real job sits on one piece of ground, so see a candidate."
-          : cand === -2
-            ? "Your spot. The job grows outward from where you tapped."
-            : `Candidate ${cand + 1} of ${n}. It starts in the thickest 100 acres in its part of the place (${pct(r.start_cover[cand])} cover) and grows outward. Tap the map to move it.`;
+        cand === -2
+          ? "Your spot. The job grows outward from where you tapped."
+          : `Candidate ${cand + 1} of ${n}. It starts in the thickest 100 acres in its part of the place (${pct(r.start_cover[cand])} cover) and grows outward. Tap the map to move it.`;
       $("fbBtnCand").textContent =
-        cand === -1
-          ? "See a candidate"
-          : cand === -2
-            ? "Back to our candidates"
-            : "See another candidate";
+        cand === -2 ? "Back to our candidates" : "See another candidate";
     };
 
-    // n: -1 average ground, -2 the cell the rancher tapped, else the nth candidate
+    // n: the nth candidate, or -2 with the cell the rancher tapped
     const setCand = (n: number, cell?: number) => {
       cand = n;
-      if (n === -1) average();
-      else {
-        seed = n === -2 ? cell! : read().starts[n];
-        grow();
-      }
+      seed = n === -2 ? cell! : read().starts[n];
+      grow();
       fitSliders();
       showCand();
     };
@@ -972,7 +948,7 @@ const meta = {
         });
       drawPlace();
       showWhole();
-      setCand(-1);
+      setCand(0);
       goto("whole");
     };
     document
