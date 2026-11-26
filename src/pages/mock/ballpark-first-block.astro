@@ -171,25 +171,7 @@ const meta = {
 
         <!-- 3. A first job -->
         <div class="fb-step" id="fbStepJob" hidden>
-          <SegmentedControl
-            name="fbWay"
-            legend="Start from"
-            options={[
-              { value: "budget", label: "A budget" },
-              { value: "show", label: "Show me where" },
-              { value: "spot", label: "A spot I pick" },
-            ]}
-            value="budget"
-          />
-          <p class="fb-body" id="fbWayHint"></p>
-          <div
-            class="jw-seg fb-starts"
-            id="fbStarts"
-            role="group"
-            aria-label="Places to start"
-            hidden>
-            <div class="jw-seg__track" id="fbStartsTrack"></div>
-          </div>
+          <p class="fb-body">Set a budget or a size. The two move together.</p>
 
           <Slider
             label="Budget"
@@ -210,8 +192,17 @@ const meta = {
             unit="ac"
           />
 
+          <div class="fb-cand">
+            <p class="fb-body" id="fbCandHint" aria-live="polite"></p>
+            <Button variant="shell" id="fbBtnCand" class="fb-wide">
+              See a candidate
+            </Button>
+          </div>
+
           <div aria-live="polite" class="fb-answer">
-            <p class="jw-eyebrow">This first job</p>
+            <p class="jw-eyebrow" id="fbJobEyebrow">
+              A first job here
+            </p>
             <p class="t-display-m fb-figure" id="fbJobPrice"></p>
             <p class="fb-sub" id="fbJobSub"></p>
             <RangeBar
@@ -485,26 +476,9 @@ const meta = {
     font-size: 16px;
     color: var(--text-body);
   }
-  .fb-starts .jw-seg__btn {
-    flex: 1 1 0;
-  }
-  /* numbered start plates on the map: a shell plate reads on any photo, by day and at night */
-  .fb-pin {
+  .fb-cand {
     display: grid;
-    place-items: center;
-    width: 30px;
-    height: 30px;
-    border-radius: var(--radius-sm);
-    background: var(--shell-2);
-    color: var(--on-shell);
-    font-family: var(--font-mono);
-    font-size: 14px;
-    border: 1px solid var(--shell-3);
-  }
-  .fb-pin.is-on {
-    box-shadow:
-      0 0 0 2px var(--selected),
-      0 0 0 3px var(--selected-hairline);
+    gap: var(--space-3);
   }
 </style>
 
@@ -593,7 +567,9 @@ const meta = {
     // ---- state ----
     let place = data.places[0];
     let readKey = "today";
-    let way = "budget";
+    // which ground the job sits on: -1 the place's average cover (no block drawn), -2 a spot the rancher tapped,
+    // otherwise the nth candidate start of this read
+    let cand = -1;
     let seed = 0;
     let order: number[] = [];
     let cumAc: number[] = [];
@@ -621,8 +597,7 @@ const meta = {
       fenceLayer: any,
       blockFill: any,
       blockCasing: any,
-      blockLine: any,
-      pins: any[] = [];
+      blockLine: any;
 
     const drawPlace = () => {
       [brushLayer, fenceLayer].forEach((l) => l && map.removeLayer(l));
@@ -676,6 +651,10 @@ const meta = {
       [blockFill, blockCasing, blockLine].forEach(
         (l) => l && map.removeLayer(l),
       );
+      if (!order.length) {
+        blockFill = blockCasing = blockLine = null;
+        return;
+      }
       const chosen = order.slice(0, k + 1);
       blockFill = L.layerGroup(
         chosen.map((i) =>
@@ -703,26 +682,6 @@ const meta = {
         lineCap: "round",
         interactive: false,
       }).addTo(map);
-    };
-
-    const drawPins = () => {
-      pins.forEach((p) => map.removeLayer(p));
-      pins = [];
-      if (way !== "show") return;
-      read().starts.forEach((cell, n) => {
-        const c = place.cells[cell];
-        const lat = c.reduce((s, p) => s + p[0], 0) / c.length;
-        const lng = c.reduce((s, p) => s + p[1], 0) / c.length;
-        const icon = L.divIcon({
-          className: "",
-          html: `<span class="fb-pin${cell === seed ? " is-on" : ""}">${n + 1}</span>`,
-          iconSize: [30, 30],
-          iconAnchor: [15, 15],
-        });
-        const m = L.marker([lat, lng], { icon, keyboard: false }).addTo(map);
-        m.on("click", () => chooseSeed(cell));
-        pins.push(m);
-      });
     };
 
     // ---- the block: grown outward from a start, brush deciding at the fringe ----
@@ -787,6 +746,21 @@ const meta = {
       }
     };
 
+    // No candidate yet: price each size at the whole place's average cover, with no block on the map.
+    const average = () => {
+      const cover = read().whole_cover;
+      const cap = Math.min(0.6 * place.acres, 3000);
+      order = [];
+      cumAc = [];
+      cumCov = [];
+      price = [];
+      for (let ac = 10; ac <= Math.max(15, cap); ac += 5) {
+        cumAc.push(ac);
+        cumCov.push(cover);
+        price.push(lookup(ac, cover));
+      }
+    };
+
     // ---- controls ----
     const budget = $("fbBudget") as HTMLInputElement;
     const acres = $("fbAcres") as HTMLInputElement;
@@ -802,8 +776,12 @@ const meta = {
       const p = price[k];
       const a = cumAc[k];
       $("fbJobPrice").textContent = `${money(p.low)} to ${money(p.high)}`;
+      $("fbJobEyebrow").textContent =
+        cand === -1 ? "A first job here" : "This candidate";
       $("fbJobSub").textContent =
-        `About ${acresText(a)} at ${pct(cumCov[k])} brush cover.`;
+        cand === -1
+          ? `About ${acresText(a)} at this place's average brush cover, ${pct(cumCov[k])}.`
+          : `About ${acresText(a)} at ${pct(cumCov[k])} brush cover.`;
       const top = p.mid * 2; // the band sits mid-scale, so its width reads as the uncertainty (RangeBar README)
       const bar = $("fbJobRange");
       bar.style.setProperty("--jw-lo", ((p.low / top) * 100).toFixed(2) + "%");
@@ -859,32 +837,7 @@ const meta = {
     budget.addEventListener("input", () => !syncing && fromBudget());
     acres.addEventListener("input", () => !syncing && fromAcres());
 
-    const hints: Record<string, string> = {
-      budget:
-        "We start in the thickest brush on the place and take in ground until the budget is spent.",
-      show: "Three places we would look at first. Each is the thickest 100 acres in its part of the place.",
-      spot: "Tap the map inside your fence. The job grows outward from that spot.",
-    };
-
-    const startButtons = () => {
-      const r = read();
-      const track = $("fbStartsTrack");
-      track.innerHTML = "";
-      r.starts.forEach((cell, n) => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "jw-seg__btn";
-        b.setAttribute("aria-pressed", String(cell === seed));
-        b.textContent = `${n + 1}: ${pct(r.start_cover[n])} cover`;
-        b.addEventListener("click", () => chooseSeed(cell));
-        track.appendChild(b);
-      });
-      $("fbStarts").hidden = way !== "show";
-    };
-
-    const chooseSeed = (cell: number) => {
-      seed = cell;
-      grow();
+    const fitSliders = () => {
       acres.max = String(
         Math.max(
           Number(acres.min) + 5,
@@ -892,20 +845,39 @@ const meta = {
         ),
       );
       fromBudget();
-      startButtons();
-      drawPins();
     };
 
-    const setWay = (w: string) => {
-      way = w;
-      $("fbWayHint").textContent = hints[w];
-      if (w !== "spot") chooseSeed(read().starts[0]);
-      else (startButtons(), drawPins());
-      map.getContainer().style.cursor = w === "spot" ? "crosshair" : "";
+    const showCand = () => {
+      const r = read();
+      const n = r.starts.length;
+      $("fbCandHint").textContent =
+        cand === -1
+          ? "Priced at the average brush cover across your place. A real job sits on one piece of ground, so see a candidate."
+          : cand === -2
+            ? "Your spot. The job grows outward from where you tapped."
+            : `Candidate ${cand + 1} of ${n}. It starts in the thickest 100 acres in its part of the place (${pct(r.start_cover[cand])} cover) and grows outward. Tap the map to move it.`;
+      $("fbBtnCand").textContent =
+        cand === -1
+          ? "See a candidate"
+          : cand === -2
+            ? "Back to our candidates"
+            : "See another candidate";
+    };
+
+    // n: -1 average ground, -2 the cell the rancher tapped, else the nth candidate
+    const setCand = (n: number, cell?: number) => {
+      cand = n;
+      if (n === -1) average();
+      else {
+        seed = n === -2 ? cell! : read().starts[n];
+        grow();
+      }
+      fitSliders();
+      showCand();
     };
 
     map.on("click", (e: any) => {
-      if (way !== "spot" || $("fbStepJob").hidden) return;
+      if ($("fbStepJob").hidden) return;
       let best = -1;
       let bd = Infinity;
       place.cells.forEach((c, i) => {
@@ -920,7 +892,7 @@ const meta = {
         best >= 0 &&
         L.polygon(place.cells[best]).getBounds().pad(0.6).contains(e.latlng)
       )
-        chooseSeed(best);
+        setCand(-2, best);
     });
 
     // ---- steps ----
@@ -948,8 +920,6 @@ const meta = {
       [blockFill, blockCasing, blockLine].forEach(
         (l) => l && (showBlock ? l.addTo(map) : map.removeLayer(l)),
       );
-      if (name === "job") drawPins();
-      else (pins.forEach((p) => map.removeLayer(p)), (pins = []));
       $("fbSent").hidden = true;
     };
     document
@@ -962,11 +932,9 @@ const meta = {
     ["fbBtnEmail", "fbBtnLook"].forEach((id) =>
       $(id).addEventListener("click", () => ($("fbSent").hidden = false)),
     );
-    document
-      .querySelectorAll<HTMLInputElement>('input[name="fbWay"]')
-      .forEach((r) =>
-        r.addEventListener("change", () => r.checked && setWay(r.value)),
-      );
+    $("fbBtnCand").addEventListener("click", () =>
+      setCand(cand < 0 ? 0 : (cand + 1) % read().starts.length),
+    );
 
     // ---- whole place ----
     const showWhole = () => {
@@ -1004,23 +972,7 @@ const meta = {
         });
       drawPlace();
       showWhole();
-      seed = read().starts[0];
-      grow();
-      acres.max = String(
-        Math.max(
-          Number(acres.min) + 5,
-          Math.floor(cumAc[cumAc.length - 1] / 5) * 5,
-        ),
-      );
-      (
-        document.querySelector(
-          'input[name="fbWay"][value="budget"]',
-        ) as HTMLInputElement
-      ).checked = true;
-      way = "budget";
-      $("fbWayHint").textContent = hints.budget;
-      fromBudget();
-      startButtons();
+      setCand(-1);
       goto("whole");
     };
     document
@@ -1053,18 +1005,8 @@ const meta = {
       attributeFilter: ["data-theme"],
     });
 
-    // Open the mock in a given state: ?place=a|b|c&read=today|height&step=whole|job|next&way=budget|show|spot&budget=15000
+    // Open the mock in a given state: ?place=a|b|c&read=today|height&step=whole|job|next&cand=1|2|3&budget=15000
     const q = new URLSearchParams(location.search);
-    const pick = (name: string, value: string | null) => {
-      const el =
-        value &&
-        (document.querySelector(
-          `input[name="${name}"][value="${value}"]`,
-        ) as HTMLInputElement | null);
-      if (el && !el.disabled)
-        ((el.checked = true),
-          el.dispatchEvent(new Event("change", { bubbles: true })));
-    };
     place = data.places.find((p) => p.key === q.get("place")) || data.places[0];
     (
       document.querySelector(
@@ -1074,7 +1016,8 @@ const meta = {
     if (q.get("read") && place.reads[q.get("read")!]) readKey = q.get("read")!;
     load();
     if (q.get("step") === "job" || q.get("step") === "next") goto("job");
-    pick("fbWay", q.get("way"));
+    const c = Number(q.get("cand"));
+    if (c >= 1 && c <= read().starts.length) setCand(c - 1);
     if (q.get("budget"))
       (setSlider(budget, Number(q.get("budget"))), fromBudget());
     if (q.get("step") === "next") goto("next");
