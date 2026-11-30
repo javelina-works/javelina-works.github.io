@@ -73,8 +73,8 @@ importers:
         specifier: ^1.11.3
         version: 1.11.3
       '@netlify/functions':
-        specifier: ^6.1.1
-        version: 6.1.1
+        specifier: ^6.1.2
+        version: 6.1.2
       '@playwright/test':
         specifier: ^1.65.1
         version: 1.65.1
@@ -112,8 +112,8 @@ importers:
         specifier: ^4.0.3
         version: 4.0.3
       ignore:
-        specifier: ^7.0.16
-        version: 7.0.16
+        specifier: ^7.0.17
+        version: 7.0.17
       jest:
         specifier: ^30.5.2
         version: 30.5.2(@types/node@26.6.6)(ts-node@10.9.2(@types/node@26.6.6)(typescript@6.0.3))
@@ -1601,6 +1601,10 @@ packages:
     resolution: {integrity: sha512-10RASHobwpQ3DKKptwPen6zxpbNUBCE+5WWFufOlRwyfNjwhY95h3XuvPFLNQMuROcZY9Yiw++Xww+qkcLkZtw==}
     engines: {node: '>=22.12.0'}
 
+  '@netlify/cache@4.2.2':
+    resolution: {integrity: sha512-465pszTiI4m5b+K92Akg3F2Bh59FQWWV5jPEOwDdwcWdsCRwWkYlzhFD5kJc9mFGj8snaQ0SShFEK+BVJxM3bw==}
+    engines: {node: '>=22.12.0'}
+
   '@netlify/config@25.6.2':
     resolution: {integrity: sha512-pmDwas5me8vJXS/QodscQ+VxbPZRuFGnQfnakcd7p45STP+ChSM+XoMrBvhBLPNlkzMurt4YEg913p6tZLdc1w==}
     engines: {node: '>=22.12.0'}
@@ -1641,6 +1645,10 @@ packages:
     resolution: {integrity: sha512-hTZaFcNZG+ntoAkDBRv+TMN6Nns6+mVAcMGtmXR3lCkhryxydpb2AUZDOz0zx9Zzb750R9UhoqcmfV06og9wFQ==}
     engines: {node: '>=22.12.0'}
 
+  '@netlify/functions@6.1.2':
+    resolution: {integrity: sha512-JTBCeefjypHueU+wlemiXSA69ZIaYw3dPOqOSDxLEZ7F0Pu3vZM+21GeIvJwjwbHMPKzzCpepmFSVK5YJ9AMDg==}
+    engines: {node: '>=22.12.0'}
+
   '@netlify/headers-parser@10.1.1':
     resolution: {integrity: sha512-ooiSc/eN/ktuugZmY4GVPh6nBYz2um0zpemokDvTLLQPF12QyXil8N6fr82wdLi03WNowwiL98eultZkTyHlyw==}
     engines: {node: '>=22.12.0'}
@@ -1675,6 +1683,10 @@ packages:
 
   '@netlify/runtime-utils@3.0.1':
     resolution: {integrity: sha512-PythjseqdFTvaTK28IiRZ/w0YOZKgyBDxiXuCNEwCBxidnKZ7najsOMtstwwzmsRtfHbmXHOB5NLaGCnvnvBTg==}
+    engines: {node: '>=22.12.0'}
+
+  '@netlify/runtime-utils@3.1.0':
+    resolution: {integrity: sha512-mzlRsXQCo9a9Y4W/jiKvPrDOgmoVu+QIsQ2Lehi7hFJD7KlvEsCucJ2i1DOgN3LpYVbo8gyrxmGZFT2Jlf6SHA==}
     engines: {node: '>=22.12.0'}
 
   '@netlify/runtime@5.0.14':
@@ -4257,8 +4269,8 @@ packages:
   ieee754@1.2.1:
     resolution: {integrity: sha512-dcyqhDvX1C46lXZcVqCpK+FtMRQVdIMN6/Df5js2zouUsqG7I6sFxitIC+7KYK29KdXOLHdu9zL4sFnoVQnqaA==}
 
-  ignore@7.0.16:
-    resolution: {integrity: sha512-52N+Y4HRMOJmbLmr+DqO4iSRyyB7N52gm7PWCT6h0p978+oKbqHCB7gIJIwZvBUsjlSdWbrBFqUSmIFNZMpn0A==}
+  ignore@7.0.17:
+    resolution: {integrity: sha512-0c3zcBRlWmcKhcIQWckzkYncJRv5HHB8O32wO/FcWL8DDXWDJgiEF6SX9ThbTv5h/eZ+xJK+VvDjjQ+cQJhp3Q==}
     engines: {node: '>= 4'}
 
   image-size@2.0.4:
@@ -7006,7 +7018,7 @@ snapshots:
       '@astrojs/internal-helpers': 0.13.2
       '@astrojs/underscore-redirects': 1.0.4
       '@netlify/blobs': 11.1.9
-      '@netlify/functions': 6.1.1
+      '@netlify/functions': 6.1.2
       '@netlify/vite-plugin': 3.0.1(@types/node@26.6.6)(bare-buffer@3.7.3)(rollup@4.62.2)(unstorage@1.17.6(@netlify/blobs@11.1.9))(vite@8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.46.1)(yaml@2.9.1))
       '@vercel/nft': 1.11.10(rollup@4.62.2)
       astro: 7.4.13(@astrojs/markdown-remark@7.3.10)(@netlify/blobs@11.1.9)(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.46.1)(yaml@2.9.1)
@@ -8185,6 +8197,10 @@ snapshots:
     dependencies:
       '@netlify/runtime-utils': 3.0.1
 
+  '@netlify/cache@4.2.2':
+    dependencies:
+      '@netlify/runtime-utils': 3.1.0
+
   '@netlify/config@25.6.2':
     dependencies:
       '@netlify/api': 15.1.6
@@ -8315,6 +8331,11 @@ snapshots:
       '@netlify/cache': 4.2.1
       '@netlify/types': 3.3.1
 
+  '@netlify/functions@6.1.2':
+    dependencies:
+      '@netlify/cache': 4.2.2
+      '@netlify/types': 3.3.1
+
   '@netlify/headers-parser@10.1.1':
     dependencies:
       escape-string-regexp: 5.0.0
@@ -8359,6 +8380,8 @@ snapshots:
       jsonwebtoken: 9.0.3
 
   '@netlify/runtime-utils@3.0.1': {}
+
+  '@netlify/runtime-utils@3.1.0': {}
 
   '@netlify/runtime@5.0.14':
     dependencies:
@@ -11035,7 +11058,7 @@ snapshots:
 
   ieee754@1.2.1: {}
 
-  ignore@7.0.16: {}
+  ignore@7.0.17: {}
 
   image-size@2.0.4: {}
 
