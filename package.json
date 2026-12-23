@@ -46,7 +46,7 @@
     "@astrojs/sitemap": "^3.7.8",
     "@emnapi/core": "^1.11.3",
     "@emnapi/runtime": "^1.11.3",
-    "@netlify/functions": "^6.1.2",
+    "@netlify/functions": "^7.1.1",
     "@playwright/test": "^1.66.1",
     "@realfavicongenerator/generate-favicon": "^0.9.0",
     "@realfavicongenerator/image-adapter-node": "^0.9.0",

@@ -73,8 +73,8 @@ importers:
         specifier: ^1.11.3
         version: 1.11.3
       '@netlify/functions':
-        specifier: ^6.1.2
-        version: 6.2.0
+        specifier: ^7.1.1
+        version: 7.1.1
       '@playwright/test':
         specifier: ^1.66.1
         version: 1.66.1
