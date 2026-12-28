@@ -35,7 +35,7 @@
     "lucide": "^1.96.0",
     "marked": "^18.4.4",
     "matter-js": "^0.20.0",
-    "motion": "^14.14.0",
+    "motion": "^15.0.3",
     "preline": "^5.1.0",
     "sharp": "^0.35.6",
     "smoothscroll-for-websites": "^1.5.1"
