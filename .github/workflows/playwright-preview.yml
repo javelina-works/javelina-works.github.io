@@ -115,7 +115,7 @@ jobs:
 
       - name: Comment Playwright result on PR
         if: always() && steps.find-pr.outputs.number != ''
-        uses: marocchino/sticky-pull-request-comment@v3
+        uses: marocchino/sticky-pull-request-comment@v4
         with:
           number: ${{ steps.find-pr.outputs.number }}
           header: playwright-preview
